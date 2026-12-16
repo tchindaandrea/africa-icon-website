@@ -156,6 +156,71 @@
     </div>
   </section>
 
+  <!-- ============ NEWS CARDS ============
+       To add news: copy one <li class="news-card"> block below and change the tag,
+       picture, headline, text and link. Keep 3–6 current items; remove old ones. -->
+  <section class="section news-section" aria-labelledby="news-title">
+    <div class="container">
+      <h2 class="section-title reveal" id="news-title">Latest News</h2>
+      <p class="section-lead reveal">What's new with Africa ICON.</p>
+    </div>
+    <div class="news-viewport">
+      <ul class="news-track" id="news-track" data-speed="35">
+        <li class="news-card">
+          <a href="#news-northeastern" data-news-open="news-northeastern">
+            <div class="news-visual news-visual-white"><img src="assets/news/northeastern-partnership.png" alt="" loading="lazy" width="940" height="470"></div>
+            <div class="news-body">
+              <span class="news-tag">Partnership</span>
+              <h3>Welcoming the Northeastern School of Public Policy and Urban Affairs</h3>
+              <p>We're proud to announce our partnership with Northeastern's Policy School.</p>
+              <span class="news-more">Read more &rarr;</span>
+            </div>
+          </a>
+        </li>
+        <li class="news-card">
+          <a href="https://www.tickettailor.com/events/africaintercollegiateconference/2589099" target="_blank" rel="noopener">
+            <div class="news-visual news-visual-maroon"><span class="news-visual-text">Early Bird</span></div>
+            <div class="news-body">
+              <span class="news-tag">Tickets</span>
+              <h3>Early bird tickets are live</h3>
+              <p>Secure your spot at Africa ICON, February 26–27, 2027 at Harvard.</p>
+              <span class="news-more">Get tickets &rarr;</span>
+            </div>
+          </a>
+        </li>
+        <li class="news-card">
+          <a href="team.html">
+            <div class="news-visual"><img src="assets/team/sophia-idrissou.jpg" alt="" loading="lazy" width="720" height="960"></div>
+            <div class="news-body">
+              <span class="news-tag">Team</span>
+              <h3>Sophia Idrissou joins the team</h3>
+              <p>Our new Speaker Outreach Lead, a Politics, Philosophy &amp; Economics senior at Northeastern.</p>
+              <span class="news-more">Meet the team &rarr;</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ NEWS STORIES (pop-ups opened from the news cards) ============ -->
+  <dialog class="news-dialog" id="news-northeastern" aria-labelledby="news-northeastern-title">
+    <button type="button" class="news-dialog-close" aria-label="Close">&times;</button>
+    <img src="assets/news/northeastern-partnership.png" alt="Africa ICON and Northeastern University School of Public Policy and Urban Affairs logos" width="940" height="470" class="news-dialog-img">
+    <div class="news-dialog-body">
+      <span class="news-tag">Partnership</span>
+      <h3 id="news-northeastern-title">Welcoming the Northeastern School of Public Policy and Urban Affairs</h3>
+      <p>Africa ICON is proud to welcome the Northeastern University School of Public Policy and Urban Affairs as a partner of the first African Intercollegiate Conference at Harvard, February 26–27, 2027.</p>
+      <p>Africa ICON exists to bring students together to build Africa's future, through policy, business, and leadership across the continent. This partnership with Northeastern brings us a step closer to that vision.</p>
+      <h4>About the Policy School</h4>
+      <p>Purpose. Passion. Progress. These tenets have defined the Policy School since its founding two decades ago, shaped by visionary leadership and a deep commitment to public service, interdisciplinary thinking, and positive impact. We are a community of doers and dreamers who think and act locally and globally, building a just, sustainable, and resilient world.</p>
+      <div class="news-dialog-ctas">
+        <a href="https://www.tickettailor.com/events/africaintercollegiateconference/2589099" class="btn btn-gold" target="_blank" rel="noopener">Get Early Bird Tickets</a>
+        <a href="partner.html" class="btn btn-ghost-maroon">Become a Partner</a>
+      </div>
+    </div>
+  </dialog>
+
   <!-- ============ TRACTION / STATS ============ -->
   <section class="section section-dark" id="traction">
     <div class="container">

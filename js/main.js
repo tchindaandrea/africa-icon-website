@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initFlipCards();
   initPartnerForm();
   initTeamCards();
+  initNewsTicker();
+  initNewsStories();
   document.getElementById("footer-year").textContent = new Date().getFullYear();
 });
 
@@ -395,4 +397,70 @@ function initTeamCards() {
       }
     });
   });
+}
+
+/* ---------- Scrolling news cards (home page) ----------
+   Repeats the headlines so the strip loops seamlessly with no gap, and sets the
+   speed so it scrolls at a steady, readable pace however many items there are. */
+function initNewsTicker() {
+  const track = document.getElementById("news-track");
+  if (!track) return;
+  const originals = [...track.children];
+  if (!originals.length) return;
+
+  const makeCopy = (li) => {
+    const copy = li.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+    return copy;
+  };
+
+  // Fill at least one viewport width with headlines, then double it: the CSS
+  // animation slides the strip left by exactly half, so the loop is invisible.
+  const viewport = track.parentElement;
+  let guard = 0;
+  while (track.scrollWidth < viewport.clientWidth && guard++ < 20) {
+    originals.forEach((li) => track.appendChild(makeCopy(li)));
+  }
+  [...track.children].forEach((li) => track.appendChild(makeCopy(li)));
+
+  const pxPerSecond = Number(track.dataset.speed) || 60;
+  track.style.setProperty("--news-duration", `${(track.scrollWidth / 2) / pxPerSecond}s`);
+}
+
+/* ---------- News story pop-ups ----------
+   A news card with data-news-open="<dialog id>" opens that story in a pop-up.
+   Each story also has its own link (theafricaicon.com/#<dialog id>) that opens it
+   directly, handy for sharing on Instagram. */
+function initNewsStories() {
+  const dialogs = document.querySelectorAll(".news-dialog");
+  if (!dialogs.length) return;
+
+  const open = (id) => {
+    const dialog = document.getElementById(id);
+    if (!dialog || !dialog.showModal || dialog.open) return;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  };
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-news-open]");
+    if (!trigger) return;
+    e.preventDefault();
+    history.replaceState(null, "", `#${trigger.dataset.newsOpen}`);
+    open(trigger.dataset.newsOpen);
+  });
+
+  dialogs.forEach((dialog) => {
+    dialog.querySelector(".news-dialog-close").addEventListener("click", () => dialog.close());
+    // Clicking the dark area outside the story closes it.
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => {
+      if (location.hash === `#${dialog.id}`) history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
+  const openFromHash = () => { if (location.hash) open(location.hash.slice(1)); };
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 }
