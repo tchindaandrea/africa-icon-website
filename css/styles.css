@@ -1080,6 +1080,53 @@ section[id] { scroll-margin-top: 84px; }
 .partner-hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); }
 .partner-hero p { font-size: 1.2rem; max-width: 620px; }
 
+/* "Our Partners": spotlight card for current partners */
+.partners-head { text-align: center; margin-bottom: 40px; }
+.partners-head .eyebrow-tag { margin-bottom: 14px; }
+.partner-spotlight {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: stretch;
+  background: var(--white);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  border: 1px solid var(--maroon-10);
+}
+.partner-spotlight-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: var(--white);
+  border-right: 1px solid var(--maroon-10);
+}
+.partner-spotlight-logo img { width: 100%; max-width: 400px; height: auto; display: block; }
+.partner-spotlight-body { padding: 44px 48px; }
+.partner-spotlight-body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  line-height: 1.25;
+  color: var(--maroon);
+  margin: 0 0 14px;
+}
+.partner-spotlight-body p { color: #333; margin: 0 0 18px; }
+.partner-spotlight-body blockquote {
+  margin: 0 0 26px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--gold);
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--maroon-dark);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+@media (max-width: 860px) {
+  .partner-spotlight { grid-template-columns: 1fr; }
+  .partner-spotlight-logo { border-right: none; border-bottom: 1px solid var(--maroon-10); padding: 24px; }
+  .partner-spotlight-body { padding: 28px 24px 32px; }
+}
+
 /* "Why Partner": dark band, giant stat, icon cards that turn gold on hover */
 .why-band {
   position: relative;
@@ -1129,6 +1176,25 @@ section[id] { scroll-margin-top: 84px; }
   color: rgba(255, 255, 255, 0.9);
 }
 .why-sub span { color: var(--gold); }
+
+.why-pitch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  margin-top: 48px;
+}
+.why-pitch p {
+  max-width: 640px;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+.why-pitch .btn { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .why-pitch { flex-direction: column; align-items: flex-start; gap: 28px; }
+}
 
 .why-cards {
   display: grid;
