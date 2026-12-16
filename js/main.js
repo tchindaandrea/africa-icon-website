@@ -400,13 +400,19 @@ function initTeamCards() {
 }
 
 /* ---------- Scrolling news cards (home page) ----------
-   Repeats the headlines so the strip loops seamlessly with no gap, and sets the
-   speed so it scrolls at a steady, readable pace however many items there are. */
+   The cards glide on their own, but the strip is a real scroll area: people can
+   swipe it on a phone, scroll it with a trackpad, or use the arrow buttons to go
+   back to a card that already passed. Auto-scroll pauses while someone is
+   interacting and picks up again a few seconds later. The headlines are repeated
+   so the strip loops with no visible end in either direction. */
 function initNewsTicker() {
   const track = document.getElementById("news-track");
   if (!track) return;
+  const viewport = track.parentElement;
+  const section = viewport.closest("section");
   const originals = [...track.children];
   if (!originals.length) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const makeCopy = (li) => {
     const copy = li.cloneNode(true);
@@ -415,17 +421,97 @@ function initNewsTicker() {
     return copy;
   };
 
-  // Fill at least one viewport width with headlines, then double it: the CSS
-  // animation slides the strip left by exactly half, so the loop is invisible.
-  const viewport = track.parentElement;
-  let guard = 0;
-  while (track.scrollWidth < viewport.clientWidth && guard++ < 20) {
-    originals.forEach((li) => track.appendChild(makeCopy(li)));
+  // Fill at least one screen width with cards, then double it, so the second half
+  // is an exact copy of the first and the strip can jump between them unnoticed.
+  if (!reduceMotion) {
+    let guard = 0;
+    while (track.scrollWidth < viewport.clientWidth && guard++ < 20) {
+      originals.forEach((li) => track.appendChild(makeCopy(li)));
+    }
+    [...track.children].forEach((li) => track.appendChild(makeCopy(li)));
   }
-  [...track.children].forEach((li) => track.appendChild(makeCopy(li)));
+
+  const loopWidth = () => (reduceMotion ? 0 : track.scrollWidth / 2);
+  const cardStep = () => {
+    const card = track.children[0];
+    return card.getBoundingClientRect().width + parseFloat(getComputedStyle(card).marginRight || 0);
+  };
+  // Keep the scroll position inside the repeating window so there's always room
+  // to go left or right.
+  const wrap = () => {
+    const w = loopWidth();
+    if (!w) return;
+    if (viewport.scrollLeft >= w) viewport.scrollLeft -= w;
+    else if (viewport.scrollLeft < 1) viewport.scrollLeft += w;
+  };
+
+  let pausedUntil = 0;
+  let hovering = false;
+  const pauseFor = (ms) => { pausedUntil = Math.max(pausedUntil, performance.now() + ms); };
+
+  viewport.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
+  viewport.addEventListener("pointerleave", () => { hovering = false; });
+  ["wheel", "touchstart", "pointerdown"].forEach((type) =>
+    viewport.addEventListener(type, () => pauseFor(4000), { passive: true })
+  );
+  viewport.addEventListener("touchend", () => pauseFor(3000), { passive: true });
+  viewport.addEventListener("focusin", () => pauseFor(6000));
+
+  // Arrow buttons glide one card left or right. The glide is animated here rather
+  // than with the browser's smooth scrolling, which some browsers drop or cut short.
+  let glide = null;
+  section.querySelectorAll("[data-news-step]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pauseFor(5000);
+      const dir = Number(btn.dataset.newsStep);
+      const w = loopWidth();
+      const step = cardStep();
+      let from = glide ? glide.to : viewport.scrollLeft;
+      if (w) {
+        // Jump to the matching spot in the other copy first if this step would hit an end.
+        const max = viewport.scrollWidth - viewport.clientWidth;
+        if (dir > 0 && from + step > max) from -= w;
+        if (dir < 0 && from - step < 0) from += w;
+      }
+      if (reduceMotion) {
+        viewport.scrollLeft = from + dir * step;
+        return;
+      }
+      viewport.scrollLeft = from;
+      glide = { from, to: from + dir * step, start: performance.now(), duration: 450 };
+    });
+  });
+
+  if (reduceMotion) return;
+
+  requestAnimationFrame(() => { viewport.scrollLeft = loopWidth() / 2; });
 
   const pxPerSecond = Number(track.dataset.speed) || 60;
-  track.style.setProperty("--news-duration", `${(track.scrollWidth / 2) / pxPerSecond}s`);
+  let pos = null;
+  let last = performance.now();
+  const tick = (now) => {
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    if (glide) {
+      const t = Math.min((now - glide.start) / glide.duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      viewport.scrollLeft = glide.from + (glide.to - glide.from) * eased;
+      if (t === 1) { glide = null; pauseFor(4000); }
+      pos = null;
+      return;
+    }
+    if (hovering || document.hidden || now < pausedUntil || document.querySelector("dialog[open]")) {
+      pos = null;
+      return;
+    }
+    if (pos === null) { wrap(); pos = viewport.scrollLeft; }
+    pos += pxPerSecond * dt;
+    const w = loopWidth();
+    if (w && pos >= w) pos -= w;
+    viewport.scrollLeft = pos;
+  };
+  requestAnimationFrame(tick);
 }
 
 /* ---------- News story pop-ups ----------
