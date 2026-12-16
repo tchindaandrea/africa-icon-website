@@ -1387,9 +1387,9 @@ section[id] { scroll-margin-top: 84px; }
 .footer-social svg { width: 20px; height: 20px; }
 .footer-orgs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 360px));
   align-items: center;
-  gap: 24px 28px;
+  gap: 24px 48px;
   padding: 24px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -1402,9 +1402,6 @@ section[id] { scroll-margin-top: 84px; }
   font-size: 0.85rem;
   line-height: 1.45;
   min-width: 0;
-}
-@media (max-width: 900px) {
-  .footer-orgs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .footer-orgs { grid-template-columns: 1fr; }
