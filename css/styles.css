@@ -606,6 +606,14 @@ section[id] { scroll-margin-top: 84px; }
 
 /* ============ Waitlist ============ */
 .section-waitlist { background: var(--maroon-05); }
+.updates-title {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  color: var(--maroon);
+  margin: 56px 0 8px;
+  scroll-margin-top: 100px;
+}
 .waitlist-social {
   text-align: center;
   font-size: 0.95rem;

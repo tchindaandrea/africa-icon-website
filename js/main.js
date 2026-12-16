@@ -194,7 +194,7 @@ function initWaitlistForm() {
       })
       .finally(() => {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Join the Waitlist";
+        submitBtn.textContent = "Sign Up for Updates";
       });
   });
 }
