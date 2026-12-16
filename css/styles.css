@@ -378,7 +378,7 @@ section[id] { scroll-margin-top: 84px; }
   margin-top: 2px;
 }
 
-.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.hero-ctas { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 
 /* ============ Sections ============ */
 .section { padding: 88px 0; }
