@@ -1,6 +1,6 @@
 # Africa ICON Website
 
-A mostly single-page marketing site for **Africa ICON** (African Intercollegiate Conference),
+A mostly single-page marketing site for **Africa ICON** (Africa Intercollegiate Conference),
 built with plain HTML/CSS/JS — no build step, no dependencies, no templating. Home
 (`index.html`) is one scrolling page (Hero, About, Traction, FAQ, Waitlist); Programming and
 the Pitch Competition are broken out into their own pages since their content didn't fit
